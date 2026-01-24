@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather API – Test Client</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 30px;
+    }
+    h1 {
+      color: #38bdf8;
+    }
+    input, button {
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+    input {
+      width: 250px;
+    }
+    button {
+      background: #38bdf8;
+      cursor: pointer;
+    }
+    pre {
+      background: #020617;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+    .error {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌤 Weather API – Test Client</h1>
+
+  <p>Test <code>GET /weather</code> endpoint</p>
+
+  <label>
+    City Name:
+    <br />
+    <input id="city" placeholder="Durgapur" />
+  </label>
+  <br />
+
+  <button onclick="fetchWeather()">Fetch Weather</button>
+
+  <pre id="response">Response will appear here...</pre>
+
+  <script>
+    async function fetchWeather() {
+      const city = document.getElementById("city").value || "Durgapur";
+      const responseBox = document.getElementById("response");
+      responseBox.textContent = "Loading...";
+
+      try {
+        const res = await fetch(`http://localhost:8080/weather?city=${city}`);
+        const text = await res.text();
+
+        if (!res.ok) {
+          responseBox.innerHTML = `<span class="error">${text}</span>`;
+          return;
+        }
+
+        responseBox.textContent = JSON.stringify(JSON.parse(text), null, 2);
+      } catch (err) {
+        responseBox.innerHTML = `<span class="error">API unreachable</span>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
